@@ -1,0 +1,83 @@
+pipeline:
+  name: "multimodal-video-understanding"
+  version: "1.0.0"
+
+ingestion:
+  max_video_size_mb: 1000
+  supported_formats: ["mp4", "mkv", "avi", "mov", "webm"]
+  audio_sample_rate: 16000
+  audio_channels: 1
+  proxy_resolution: [1280, 720]
+  proxy_fps: 25
+
+perception:
+  scenes:
+    detector: "adaptive" # adaptive or content
+    threshold: 3.0
+    min_scene_len_sec: 1.5
+    max_scene_len_sec: 45.0
+  keyframes:
+    strategy: "adaptive" # scene_middle, uniform, adaptive
+    uniform_interval_sec: 2.0
+    phash_dedup_threshold: 6
+    max_frames_per_scene: 3
+  asr:
+    model_size: "base" # tiny, base, small, medium, large-v3
+    compute_type: "float32" # float16, float32, int8
+    vad_filter: true
+    word_timestamps: true
+    language: null # auto-detect
+  ocr:
+    enabled: true
+    min_confidence: 0.5
+    dedup_similarity_threshold: 0.85
+  captioner:
+    enabled: true
+    model: "gemini-1.5-flash"
+    fallback: "heuristic"
+    max_tokens: 150
+  detection:
+    enabled: true
+    confidence_threshold: 0.35
+
+fusion:
+  moment_min_duration: 2.0
+  moment_max_duration: 60.0
+  chapter:
+    min_duration_sec: 60.0
+    max_duration_sec: 600.0
+    similarity_threshold: 0.65
+
+indexing:
+  text_embedder:
+    model_name: "sentence-transformers/all-MiniLM-L6-v2"
+    dimension: 384
+  visual_embedder:
+    model_name: "google/siglip-base-patch16-224"
+    dimension: 768
+  qdrant:
+    text_collection: "mvu_moments_text"
+    visual_collection: "mvu_moments_visual"
+    distance: "Cosine"
+  bm25:
+    k1: 1.5
+    b: 0.75
+
+retrieval:
+  top_k: 10
+  rrf_k: 60
+  weights:
+    bm25: 0.25
+    text_vector: 0.45
+    visual_vector: 0.30
+  reranker:
+    enabled: true
+    top_candidates: 20
+
+highlights:
+  audio_energy_weight: 0.3
+  visual_activity_weight: 0.3
+  narrative_weight: 0.4
+  min_highlight_duration: 5.0
+  max_highlight_duration: 30.0
+  top_n_highlights: 5

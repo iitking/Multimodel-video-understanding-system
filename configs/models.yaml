@@ -1,0 +1,55 @@
+models:
+  vlm:
+    primary:
+      provider: "gemini"
+      model_name: "gemini-1.5-flash"
+      api_key_env: "GEMINI_API_KEY"
+    secondary:
+      provider: "openai"
+      model_name: "gpt-4o-mini"
+      api_key_env: "OPENAI_API_KEY"
+    local:
+      provider: "qwen2-vl"
+      model_name: "Qwen/Qwen2-VL-2B-Instruct"
+
+  embeddings:
+    text:
+      model_id: "sentence-transformers/all-MiniLM-L6-v2"
+      dim: 384
+      normalize: true
+    visual:
+      model_id: "google/siglip-base-patch16-224"
+      dim: 768
+      normalize: true
+
+  asr:
+    default_model: "base"
+    high_precision_model: "large-v3"
+
+prompts:
+  caption: |
+    Examine this video keyframe carefully.
+    Provide a concise, factual description (1-2 sentences) of:
+    1. Who or what is in the frame (people, objects, setting).
+    2. Any primary action or event taking place.
+    3. Any prominent chart, diagram, or text visible.
+    Avoid assumptions. State only what is clearly visible.
+
+  reasoner_system: |
+    You are an expert Multimodal Video Reasoner.
+    Your goal is to answer questions about video content using the provided multi-modal evidence packets:
+    - Time-aligned speech transcripts
+    - Visual keyframe captions and object tags
+    - On-screen slide/whiteboard OCR text
+    - Temporal order of scenes
+
+    Rules:
+    1. Base your answer strictly on the provided evidence.
+    2. Provide exact timestamps (e.g. 02:14 - 02:35) where the event or information appears.
+    3. If the evidence does not contain the answer, say "Based on the processed video content, this information is not present."
+    4. Format your output with clear, concise answers followed by exact citations.
+
+  chapter_summary: |
+    Summarize this video segment as a chapter:
+    - Title: Short descriptive title (3-6 words)
+    - Summary: 2-3 sentences covering what was presented, shown, or discussed.
