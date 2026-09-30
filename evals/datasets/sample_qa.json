@@ -1,0 +1,23 @@
+[
+  {
+    "id": "qa_001",
+    "question": "What was the revenue figure and growth reported?",
+    "ground_truth_answer": "Revenue reached $4.2M with 40% year-over-year growth.",
+    "ground_truth_time": [0.0, 5.0],
+    "modality": "ocr+visual"
+  },
+  {
+    "id": "qa_002",
+    "question": "Which architecture components were discussed for the system?",
+    "ground_truth_answer": "Whisper ASR, SigLIP Vision, and Qdrant Hybrid Index.",
+    "ground_truth_time": [5.0, 10.0],
+    "modality": "ocr+transcript"
+  },
+  {
+    "id": "qa_003",
+    "question": "What was announced in the final conclusion section?",
+    "ground_truth_answer": "Real-time streaming agentic video QA launched.",
+    "ground_truth_time": [10.0, 15.0],
+    "modality": "visual+summary"
+  }
+]
