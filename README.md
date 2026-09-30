@@ -235,50 +235,6 @@ python evals/run_eval.py <VIDEO_ID>
 
 ---
 
-## 📡 REST API Reference
-
-| Endpoint | Method | Description |
-|---|:---:|---|
-| `/videos` | `POST` | Upload video file or URL; triggers async perception pipeline |
-| `/videos` | `GET` | Lists all videos, processing statuses, and metadata |
-| `/videos/{id}/status` | `GET` | Returns stage-wise progress (e.g., `visual_perception`, 65%) |
-| `/videos/{id}` | `GET` | Returns duration, FPS, chapters, and summary |
-| `/videos/{id}/transcript`| `GET` | Returns time-aligned speaker transcript segments |
-| `/search` | `POST` | Semantic search across moments with scores and modality tags |
-| `/videos/{id}/ask` | `POST` | Agentic QA with exact timestamp citations and confidence scores |
-| `/videos/{id}/summary` | `GET` | Returns summary (`?style=short|detailed|chapters`) |
-| `/videos/{id}/highlights`| `GET` | Returns auto-detected highlights with playable clip links |
-| `/videos/{id}/clip` | `POST` | Cuts and exports MP4 subclip for `{start_sec, end_sec}` |
-| `/videos/{id}/stream` | `GET` | Direct HTTP video stream for playback |
-| `/health`, `/metrics` | `GET` | System health check and model loading status |
-
-#### Sample Response (`POST /videos/{id}/ask`):
-```json
-{
-  "answer": "Around 00:05 - 00:10, the on-screen slide displays: System Architecture, Whisper ASR + SigLIP Vision + Qdrant Hybrid Index.",
-  "citations": [
-    {
-      "moment_id": "f6fe230f_m_001",
-      "t_start": 5.0,
-      "t_end": 10.0,
-      "timestamp_str": "00:05 - 00:10",
-      "type": "visual+ocr",
-      "thumbnail": "/media/frames/f6fe230f/f6fe230f_s001_00008.jpg",
-      "ocr": ["System Architecture", "Whisper ASR + SigLIP Vision + Qdrant Hybrid Index"]
-    }
-  ],
-  "confidence": 0.85,
-  "intent": "factual",
-  "verification": {
-    "verified": true,
-    "grounding_score": 0.88,
-    "citations_count": 1
-  }
-}
-```
-
----
-
 ## 📁 Project Structure
 
 ```
@@ -309,16 +265,6 @@ Multimodel-video-understanding-system/
 ├── tests/                         # Pytest test suite (16/16 passing)
 └── scripts/                       # Sample video generation utilities
 ```
-
----
-
-## 💼 Resume & Portfolio Highlights
-
-- **Built an end-to-end Multimodal Video Understanding engine** fusing faster-whisper ASR, EasyOCR slide extraction, PySceneDetect boundary cuts, and SentenceTransformers into unified timestamp-aligned Moment primitives.
-- **Engineered Hybrid Retrieval with Reciprocal Rank Fusion (RRF, $k=60$)** combining BM25Plus keyword matching with dense text vectors on Qdrant, achieving **100% Recall@3** on benchmark evaluations.
-- **Architected an Agentic Video QA workflow** featuring intent classification, temporal ordering, evidence assembly, and automated citation verification delivering answers with exact timestamp ranges.
-- **Reduced perception computation overhead by ~70%** via adaptive keyframe sampling and 64-bit perceptual hash (`pHash`) deduplication to eliminate static presentation slides.
-- **Shipped a full-stack React Video Explorer UI and asynchronous FastAPI backend**, supporting video streaming, interactive timeline scrubbers, synchronized transcript seek, and automated FFmpeg MP4 clip extraction.
 
 ---
 
